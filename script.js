@@ -9,14 +9,21 @@ document.addEventListener("DOMContentLoaded", function() {
         } else {
             const task = inputField.value.trim();
             const listItem = document.createElement("li");
-            listItem.textContent = task;
+            //listItem.textContent = task;
+            const span = document.createElement("span");
+            span.textContent = task;
+            span.addEventListener("click", () => {
+                span.classList.toggle("completed");
+        })
             const removeBtn = document.createElement('button');
             removeBtn.textContent = "Remove";
             removeBtn.addEventListener("click", ()=> {
                 listItem.remove();
                 })
-            listContainer.appendChild(listItem);
+            listItem.appendChild(span);
             listItem.appendChild(removeBtn);
+            listContainer.appendChild(listItem);
+            
             inputField.value = "";
         }
     }
@@ -41,6 +48,7 @@ document.addEventListener("DOMContentLoaded", function() {
             e.target.remove();
         };
     });*/
+
 
     const clearBtn = document.getElementById("clearButton");
     clearBtn.addEventListener("click", function() {

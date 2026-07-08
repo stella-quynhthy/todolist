@@ -24,7 +24,6 @@ body {
 li {
     list-style-position: outside;
     position: relative;
-    
 }
 
 li:hover {
@@ -44,4 +43,9 @@ li:hover {
  input {
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     margin-top: 10px;
+ }
+
+ .completed {
+    text-decoration: line-through;
+    color: grey
  }
