@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function() {
+ddocument.addEventListener("DOMContentLoaded", function() {
     const listContainer = document.getElementById("list");
     const addBtn = document.getElementById("addButton");
     const inputField = document.getElementById("addTask");
