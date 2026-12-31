@@ -1,4 +1,4 @@
-ddocument.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
     const listContainer = document.getElementById("list");
     const addBtn = document.getElementById("addButton");
     const inputField = document.getElementById("addTask");
@@ -15,6 +15,9 @@ ddocument.addEventListener("DOMContentLoaded", function() {
             span.addEventListener("click", () => {
                 span.classList.toggle("completed");
         })
+
+            
+        
             const removeBtn = document.createElement('button');
             removeBtn.textContent = "Remove";
             removeBtn.addEventListener("click", ()=> {
@@ -23,6 +26,19 @@ ddocument.addEventListener("DOMContentLoaded", function() {
             listItem.appendChild(span);
             listItem.appendChild(removeBtn);
             listContainer.appendChild(listItem);
+
+            const updateBtn = document.createElement('button');
+            updateBtn.textContent = "Update";
+            updateBtn.addEventListener("click", () => {
+                span.innerHTML = `<input type="text" id="updateInput"></input>
+                <button id="save">Save</button>`;
+                let newText = document.getElementById("updateInput");
+                const saveBtn = document.getElementById("save");
+                saveBtn.addEventListener("click", () => {
+                    span.innerHTML = newText.value;
+                })
+            })
+            listItem.appendChild(updateBtn)
             
             inputField.value = "";
         }
